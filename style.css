@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap');
+
+/* ---------- Fonts ---------- */
+html, body, [class*="css"], .stMarkdown, .stTextInput, .stTextArea, button {
+    font-family: 'Manrope', sans-serif !important;
+}
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- Page layers ---------- */
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Keep text readable on top of the photo */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3 {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Glassy sidebar so the water shows through */
+[data-testid="stSidebar"] {
+    background: rgba(8, 24, 21, 0.55) !important;
+    backdrop-filter: blur(6px);
+}
+
+/* ---------- Pill buttons ---------- */
+.stButton > button {
+    border-radius: 999px !important;
+    background: #f3f0e8 !important;
+    color: #10241f !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 0.55rem 1.6rem !important;
+    text-shadow: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Hero text ---------- */
+.hero {
+    padding: 10px 0 40px;
+    max-width: 760px;
+    color: #f2efe8;
+}
+.hero-nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 70px;
+}
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    letter-spacing: 0.45em;
+}
+.tag {
+    font-size: 13px;
+    border: 1px solid rgba(242, 239, 232, 0.6);
+    border-radius: 999px;
+    padding: 6px 16px;
+}
+.label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    margin-bottom: 18px;
+}
+h1.headline {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-weight: 400 !important;
+    font-size: 92px !important;
+    line-height: 0.98 !important;
+    margin: 0 0 22px !important;
+    padding: 0 !important;
+}
+h1.headline em {
+    font-style: italic;
+}
+.sub {
+    font-size: 22px;
+    line-height: 1.55;
+    max-width: 560px;
+}
+/* ---------- Darker result boxes ---------- */
+[data-testid="stExpander"] details,
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stStatusWidget"],
+[data-testid="stExpander"] {
+    background: rgba(6, 18, 16, 0.82) !important;
+    border-color: rgba(242, 239, 232, 0.15) !important;
+    border-radius: 14px !important;
+    backdrop-filter: blur(4px);
+}
+[data-testid="stAlert"] {
+    background: rgba(6, 18, 16, 0.9) !important;
+    border: 1px solid rgba(242, 239, 232, 0.15) !important;
+}
+.stTextArea textarea, .stTextInput input {
+    background: rgba(4, 12, 11, 0.9) !important;
+}
+
+/* ---------- Mock interview ---------- */
+.mi-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 16px; margin: 8px 0 14px;
+}
+.mi-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.25em; opacity: 0.8; }
+.mi-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1; margin-top: 6px;
+}
+.mi-chip {
+    font-size: 14px; border: 1px solid rgba(242, 239, 232, 0.5);
+    border-radius: 999px; padding: 6px 16px; white-space: nowrap;
+    background: rgba(6, 18, 16, 0.7);
+}
+.q-number {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7;
+}
+.q-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.25;
+    margin: 8px 0 16px;
+}
+
+/* ---------- Feedback cards ---------- */
+.fb-card {
+    background: rgba(6, 18, 16, 0.85);
+    border: 1px solid rgba(242, 239, 232, 0.14);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 0 0 16px;
+    backdrop-filter: blur(4px);
+    font-size: 16px; line-height: 1.65; color: #efece4;
+}
+.fb-skipped { opacity: 0.75; }
+.fb-top { display: flex; justify-content: space-between; align-items: center; }
+.fb-q {
+    font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.3; margin: 8px 0 14px;
+}
+.fb-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    opacity: 0.65; margin: 14px 0 6px;
+}
+.fb-answer {
+    padding-left: 14px; border-left: 2px solid rgba(242, 239, 232, 0.3);
+    opacity: 0.9;
+}
+.fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+@media (max-width: 800px) { .fb-grid { grid-template-columns: 1fr; } }
+.fb-note {
+    border-radius: 12px; padding: 4px 16px 14px;
+    background: rgba(255, 255, 255, 0.04);
+}
+.fb-note-good { border-left: 3px solid #8fd1a8; }
+.fb-note-miss { border-left: 3px solid #e7b77a; }
+.fb-model {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; line-height: 1.5;
+    padding: 12px 18px; border-radius: 12px; background: rgba(255, 255, 255, 0.05);
+}
+.fb-pill {
+    font-size: 14px; font-weight: 600; border-radius: 999px; padding: 4px 14px;
+}
+.fb-pill-good { background: rgba(143, 209, 168, 0.18); color: #b9ecc9; }
+.fb-pill-okay { background: rgba(231, 183, 122, 0.18); color: #f3d3a6; }
+.fb-pill-low  { background: rgba(232, 128, 120, 0.18); color: #f5b3ad; }
+.fb-pill-skip { background: rgba(242, 239, 232, 0.10); color: #d8d4ca; }
+
+/* Progress bar colour */
+[data-testid="stProgress"] div[role="progressbar"] > div > div {
+    background: #e9e4d8 !important;
+}
+
+/* Current question box: solid dark so the question is easy to read */
+.st-key-question_box {
+    background: rgba(5, 14, 12, 0.92) !important;
+    border: 1px solid rgba(242, 239, 232, 0.15) !important;
+    border-radius: 16px !important;
+    padding: 24px 28px !important;
+}
+.q-text { color: #ffffff; text-shadow: none !important; }

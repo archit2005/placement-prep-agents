@@ -1,0 +1,7 @@
+streamlit
+google-genai
+groq
+tavily-python
+langgraph
+pypdf
+python-dotenv

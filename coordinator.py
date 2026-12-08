@@ -65,4 +65,16 @@ graph = StateGraph(PrepState)
 graph.add_node("research", research_node)
 graph.add_node("resume", resume_node)
 graph.add_node("basic_questions", basic_questions_node)
-graph.add_node("advanced_questions",
+graph.add_node("advanced_questions", advanced_questions_node)
+
+graph.set_entry_point("research")
+graph.add_edge("research", "resume")
+graph.add_conditional_edges(
+    "resume",
+    route_by_score,
+    {"basics": "basic_questions", "advanced": "advanced_questions"},
+)
+graph.add_edge("basic_questions", END)
+graph.add_edge("advanced_questions", END)
+
+prep_app = graph.compile()

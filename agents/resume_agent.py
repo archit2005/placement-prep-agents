@@ -1,15 +1,21 @@
+import io
 import json
 from pypdf import PdfReader
 from config import ask_llm
 
 
-def read_pdf(file_path):
-    """Read text from a PDF file."""
-    with open(file_path, "rb") as f:
-        if not f.read(4).startswith(b"%PDF"):
-            raise ValueError(f"{file_path} is not a real PDF. Export it as PDF and try again.")
+def read_pdf(file):
+    """Read text from a PDF. Accepts a file path OR an uploaded file."""
+    if isinstance(file, str):          # a filename like "resume.pdf"
+        with open(file, "rb") as f:
+            data = f.read()
+    else:                              # an uploaded file from the website
+        data = file.read()
 
-    reader = PdfReader(file_path)
+    if not data.startswith(b"%PDF"):
+        raise ValueError("That file is not a real PDF. Export it as PDF and try again.")
+
+    reader = PdfReader(io.BytesIO(data))
     text = ""
     for page in reader.pages:
         text += page.extract_text() or ""
