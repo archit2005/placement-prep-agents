@@ -225,3 +225,5 @@ __marimo__/
 #resume
 resume.pdf
 jd.pdf
+# original full-size photo (the app uses static/pond.jpg)
+assets/
