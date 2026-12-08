@@ -1,16 +1,15 @@
-import os
 import json
-from dotenv import load_dotenv
-from google import genai
 from pypdf import PdfReader
-
-load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+from config import ask_llm
 
 
-def read_pdf(pdf_path):
-    """Turn any PDF (resume or JD) into plain text."""
-    reader = PdfReader(pdf_path)
+def read_pdf(file_path):
+    """Read text from a PDF file."""
+    with open(file_path, "rb") as f:
+        if not f.read(4).startswith(b"%PDF"):
+            raise ValueError(f"{file_path} is not a real PDF. Export it as PDF and try again.")
+
+    reader = PdfReader(file_path)
     text = ""
     for page in reader.pages:
         text += page.extract_text() or ""
@@ -36,12 +35,7 @@ Reply ONLY in JSON with these keys:
 - "strengths": 2-3 short points
 - "advice": 2-3 short points on what to improve
 """
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config={"response_mime_type": "application/json"},  # forces JSON output
-    )
-    return json.loads(response.text)
+    return json.loads(ask_llm(prompt, json_mode=True))
 
 
 # Test it
@@ -49,7 +43,6 @@ if __name__ == "__main__":
     resume = read_pdf("resume.pdf")
     jd = read_pdf("jd.pdf")
 
-    # Quick check: warn if a PDF had no readable text (e.g. a scanned image)
     if not resume.strip():
         print("⚠️ Could not read text from resume.pdf")
     if not jd.strip():
