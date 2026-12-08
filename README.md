@@ -1,5 +1,6 @@
 # placement-prep-agents
 
+https://placementbuddy.streamlit.app
 A multi-agent AI interview coach. Upload your resume and a job description, enter a company,
 and three AI agents work together to research the company, find your skill gaps,
 and run a graded mock interview tuned to your level.
@@ -75,7 +76,7 @@ TAVILY_API_KEY=...
 Run the web app:
 
 ```bash
-streamlit run app.py
+https://placementbuddy.streamlit.app
 ```
 
 Or the terminal version:
