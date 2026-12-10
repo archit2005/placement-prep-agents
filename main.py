@@ -1,12 +1,12 @@
-from agents.resume_agent import read_pdf
+from agents.resume_agent import read_document
 from agents.interviewer_agent import grade_answer
 from coordinator import prep_app
 
 company = input("Company name: ")
 num_questions = int(input("How many questions? (press Enter for 5): ") or 5)
 
-resume_text = read_pdf("resume.pdf")
-jd_text = read_pdf("jd.pdf")
+resume_text = read_document("resume.pdf")
+jd_text = read_document("jd.pdf")
 
 print("\n⏳ Agents working...\n")
 result = prep_app.invoke({

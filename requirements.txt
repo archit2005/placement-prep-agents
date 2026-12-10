@@ -5,3 +5,4 @@ tavily-python
 langgraph
 pypdf
 python-dotenv
+python-docx

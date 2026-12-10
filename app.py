@@ -3,7 +3,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-from agents.resume_agent import read_pdf
+from agents.resume_agent import read_document
 from agents.interviewer_agent import grade_answer
 from coordinator import prep_app
 
@@ -139,8 +139,8 @@ NODE_LABELS = {
 with st.sidebar:
     st.header("Your details")
     company = st.text_input("Company name", placeholder="e.g. Infosys")
-    resume_file = st.file_uploader("Your resume (PDF)", type="pdf")
-    jd_file = st.file_uploader("Job description (PDF)", type="pdf")
+    resume_file = st.file_uploader("Your resume (PDF or DOCX)", type=["pdf", "docx", "doc"])
+    jd_file = st.file_uploader("Job description (PDF or DOCX)", type=["pdf", "docx", "doc"])
     num_q = st.slider("Number of questions", 3, 10, 5)
     ready = bool(company.strip()) and resume_file is not None and jd_file is not None
     if not ready:
@@ -150,13 +150,13 @@ with st.sidebar:
 # ---------- Run the agents ----------
 if start:
     if not (company.strip() and resume_file and jd_file):
-        st.sidebar.error("Please fill in the company and upload both PDFs.")
+        st.sidebar.error("Please fill in the company and upload both files.")
         st.stop()
     try:
         inputs = {
             "company": company,
-            "resume_text": read_pdf(resume_file),
-            "jd_text": read_pdf(jd_file),
+            "resume_text": read_document(resume_file),
+            "jd_text": read_document(jd_file),
             "num_questions": num_q,
         }
     except ValueError as e:
